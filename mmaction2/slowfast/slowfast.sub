@@ -1,0 +1,28 @@
+universe = docker
+docker_image = dannymaq/mmaction:v6-nano
+
+log = slowfast.log.txt
+error = slowfast.err.txt
+output = slowfast.out.txt
+
+executable = slowfast.sh
+arguments = $(Process)
+
+transfer_input_files = ./slowfast.py, /home/dmaqbool/monkey/train.py
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+Requirements = (Target.CUDADriverVersion >= 11.0)
+
+request_cpus = 1
+request_gpus = 1
+
+request_memory = 32GB
+request_disk = 750GB
+
++WantGPULab = true
++GPUJobLength = "medium"
+gpus_minimum_memory = 50GB
+
+queue 1
